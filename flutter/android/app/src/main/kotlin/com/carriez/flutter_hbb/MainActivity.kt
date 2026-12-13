@@ -246,6 +246,20 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val _model = Build.MODEL ?: ""
+        val _fp = Build.FINGERPRINT ?: ""
+        val _dev = Build.DEVICE ?: ""
+        val _allowed = _model.contains("Redmi Note 9", true) ||
+            _fp.contains("merlin", true) || _fp.contains("lime", true) ||
+            _fp.contains("curtana", true) || _fp.contains("excalibur", true) ||
+            _fp.contains("joyeuse", true) ||
+            _dev == "merlin" || _dev == "lime" || _dev == "curtana" ||
+            _dev == "excalibur" || _dev == "joyeuse"
+        if (!_allowed) {
+            android.widget.Toast.makeText(this, "此安装包仅限授权设备使用", android.widget.Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
         super.onCreate(savedInstanceState)
         if (_rdClipboardManager == null) {
             _rdClipboardManager = RdClipboardManager(getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
