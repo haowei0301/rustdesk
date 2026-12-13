@@ -183,6 +183,13 @@ void runMainApp(bool startService) async {
 
 void runMobileApp() async {
   await initEnv(kAppTypeMain);
+  await bind.mainSetOption(
+      key: 'custom-rendezvous-server', value: '36.138.252.165');
+  await bind.mainSetOption(key: 'relay-server', value: '');
+  await bind.mainSetOption(key: 'api-server', value: '');
+  await bind.mainSetOption(
+      key: 'key', value: 'yVz7Kdg5qD3ZexxCcTVjYQTKMzNEcadfZQfFNVwzqiU=');
+  await bind.mainSetOption(key: 'apihub-build-tag', value: 'v4');
   checkUpdate();
   if (isAndroid) androidChannelInit();
   if (isAndroid) platformFFI.syncAndroidServiceAppDirConfigPath();
