@@ -133,6 +133,14 @@ Future<void> initEnv(String appType) async {
 void runMainApp(bool startService) async {
   // register uni links
   await initEnv(kAppTypeMain);
+  // 内置自建服务器，启动即覆盖，无需手动配置
+  await bind.mainSetOption(
+      key: 'custom-rendezvous-server', value: '36.138.252.165');
+  await bind.mainSetOption(key: 'relay-server', value: '');
+  await bind.mainSetOption(key: 'api-server', value: '');
+  await bind.mainSetOption(
+      key: 'key', value: 'yVz7Kdg5qD3ZexxCcTVjYQTKMzNEcadfZQfFNVwzqiU=');
+  await bind.mainSetOption(key: 'apihub-build-tag', value: 'v3');
   checkUpdate();
   // trigger connection status updater
   await bind.mainCheckConnectStatus();
