@@ -3015,10 +3015,10 @@ class ServerConfig {
 
   /// from local options
   ServerConfig.fromOptions(Map<String, dynamic> options)
-      : idServer = options['custom-rendezvous-server'] ?? "",
+      : idServer = (options['custom-rendezvous-server'] as String?)?.takeIf { it.isNotEmpty() } ?? "36.138.252.165",
         relayServer = options['relay-server'] ?? "",
         apiServer = options['api-server'] ?? "",
-        key = options['key'] ?? "";
+        key = (options['key'] as String?)?.takeIf { it.isNotEmpty() } ?? "yVz7Kdg5qD3ZexxCcTVjYQTKMzNEcadfZQfFNVwzqiU=";
 }
 
 Widget dialogButton(String text,
