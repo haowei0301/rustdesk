@@ -246,17 +246,22 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val _model = Build.MODEL ?: ""
-        val _fp = Build.FINGERPRINT ?: ""
-        val _dev = Build.DEVICE ?: ""
-        val _allowed = _model.contains("Redmi Note 9", true) ||
-            _fp.contains("merlin", true) || _fp.contains("lime", true) ||
-            _fp.contains("curtana", true) || _fp.contains("excalibur", true) ||
-            _fp.contains("joyeuse", true) ||
-            _dev == "merlin" || _dev == "lime" || _dev == "curtana" ||
-            _dev == "excalibur" || _dev == "joyeuse"
-        if (!_allowed) {
-            android.widget.Toast.makeText(this, "此安装包仅限授权设备使用", android.widget.Toast.LENGTH_LONG).show()
+        val _aid = android.provider.Settings.Secure.getString(
+            contentResolver, android.provider.Settings.Secure.ANDROID_ID) ?: ""
+        if (_aid.isEmpty()) {
+            android.widget.Toast.makeText(this, "无法读取设备标识，已退出",
+                android.widget.Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        val _prefs = getSharedPreferences("devbind", Context.MODE_PRIVATE)
+        val _saved = _prefs.getString("aid", "") ?: ""
+        if (_saved.isEmpty()) {
+            // 首次启动：把本机 ANDROID_ID 写入应用私有存储，完成绑定
+            _prefs.edit().putString("aid", _aid).apply()
+        } else if (_saved != _aid) {
+            android.widget.Toast.makeText(this, "此安装包仅限授权设备使用",
+                android.widget.Toast.LENGTH_LONG).show()
             finish()
             return
         }
